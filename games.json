@@ -1,5 +1,27 @@
 [
  {
+  "slug": "hanzi-path",
+  "kind": "app",
+  "name": "Hanzi Path",
+  "nameAr": "مسار هانزي",
+  "genre": "Education · learn Chinese (HSK 1–6)",
+  "genreAr": "تعليم · تعلّم الصينية (HSK 1–6)",
+  "status": "live",
+  "color": "#e0b04a",
+  "appStoreId": ""
+ },
+ {
+  "slug": "cipher-path",
+  "kind": "app",
+  "name": "Cipher Path",
+  "nameAr": "مسار الشيفرة",
+  "genre": "Education · coding & cybersecurity",
+  "genreAr": "تعليم · برمجة وأمن سيبراني",
+  "status": "live",
+  "color": "#2dd4bf",
+  "appStoreId": ""
+ },
+ {
   "slug": "brick-blast",
   "name": "Brick Blast",
   "nameAr": "انفجار الطوب",

@@ -120,7 +120,8 @@ const support = (name, nameAr) => `
 // "On the App Store" / "On Steam" only when the game really has a store ID; everything else is "Coming soon".
 const statusPill = g => g.appStoreId ? '<span class="pill live">On the App Store</span>' : g.steamAppId ? '<span class="pill live">On Steam</span>' : g.status === 'live' ? '<span class="pill" style="border-color:#ff2bd655;color:#ff9be9">Coming soon to iPhone</span>' : '<span class="pill">Coming soon</span>';
 const ico = g => `<img class="ico" src="${ICON[g.slug].href}" alt="${esc(g.name)} icon" width="46" height="46" loading="lazy" style="box-shadow:0 0 14px ${esc(g.color)}66">`;
-const ordered = [...GAMES].sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1));
+const isApp = g => g.kind === 'app';
+const ordered = [...GAMES].filter(g => !isApp(g)).sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1));
 
 // Start clean, then copy the images and icons from static/.
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -170,17 +171,19 @@ write('index.html', page({ title: `${SITE.company} · Games`, desc: `Mobile and 
 <div><h1>Games made in Saudi Arabia</h1><p>${esc(SITE.company)} builds arcade, puzzle and adventure games in Arabic and English for iPhone and PC.</p><a class="btn" href="#games">Our games</a><a class="btn" href="/support/" style="border-color:var(--cyan);box-shadow:0 0 14px #27e2ff55">Support</a></div>
 <img src="/og-image.jpg" alt="${esc(SITE.company)} neon eagle logo" style="width:100%;border-radius:20px;border:1px solid var(--line)"></section>
 <style>@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)!important}}</style>
+${GAMES.some(isApp) ? `<h2 id="apps">Learning apps</h2><div class="grid">${GAMES.filter(isApp).map(g => `<a class="game" href="/${g.slug}/">${ico(g)}<b>${esc(g.name)}</b><div class="muted">${esc(g.genre)}</div>${statusPill(g)}</a>`).join('')}</div>` : ''}
 <h2 id="games">Games</h2><div class="grid">${ordered.map(g => `<a class="game" href="/${g.slug}/">${ico(g)}<b>${esc(g.name)}</b><div class="muted">${esc(g.genre)}</div>${statusPill(g)}</a>`).join('')}</div>
 <div class="card ar" dir="rtl" lang="ar" style="margin-top:24px"><h2 style="margin-top:0">ألعاب صُنعت في السعودية</h2><p>تطوّر ${esc(SITE.companyAr)} ألعاب أركيد وألغاز ومغامرات بالعربية والإنجليزية للآيفون والحاسب.</p></div>` }));
 
 for (const [k, fn, t, d] of [['privacy', privacy, 'Privacy policy', 'How Kinzhal games handle data.'], ['terms', terms, 'Terms of use', 'Terms for Kinzhal games.'], ['support', support, 'Support', 'Help for Kinzhal games.']]) {
   write(`${k}/index.html`, page({ title: `${t} · ${SITE.company}`, desc: d, rel: `${k}/`, body: fn('Kinzhal games', 'ألعاب كينجال') }));
-  for (const g of GAMES) write(`${g.slug}/${k}/index.html`, page({ title: `${t} · ${g.name}`, desc: `${t} for ${g.name}.`, rel: `${g.slug}/${k}/`, icon: ICON[g.slug], body: fn(g.name, g.nameAr) }));
+  // An app or game with its own legal text keeps it in apps/<slug>/<page>.html (body only); the rest use the shared text above.
+  for (const g of GAMES) { const own = `apps/${g.slug}/${k}.html`; write(`${g.slug}/${k}/index.html`, page({ title: `${t} · ${g.name}`, desc: `${t} for ${g.name}.`, rel: `${g.slug}/${k}/`, icon: ICON[g.slug], body: fs.existsSync(own) ? fs.readFileSync(own, 'utf8') : fn(g.name, g.nameAr) })); }
 }
 for (const g of GAMES) {
   const store = g.appStoreId ? `<a class="btn" href="https://apps.apple.com/app/id${esc(g.appStoreId)}">Download on the App Store</a>` : '';
   const steam = g.steamAppId ? `<a class="btn" href="https://store.steampowered.com/app/${esc(g.steamAppId)}/" style="border-color:#66c0f4;box-shadow:0 0 14px #66c0f455">Wishlist on Steam</a>` : '';
-  write(`${g.slug}/index.html`, page({ title: `${g.name} · ${SITE.company}`, desc: `${g.name} — ${g.genre}. A game by ${SITE.company}.`, rel: `${g.slug}/`, icon: ICON[g.slug], body: `
+  write(`${g.slug}/index.html`, page({ title: `${g.name} · ${SITE.company}`, desc: `${g.name} — ${g.genre}. ${isApp(g) ? 'An app' : 'A game'} by ${SITE.company}.`, rel: `${g.slug}/`, icon: ICON[g.slug], body: `
 <div class="card">${ico(g)}<h1>${esc(g.name)}</h1><p class="muted">${esc(g.genre)}</p>${statusPill(g)}<div style="margin-top:14px">${store}${steam}</div>
 <p style="margin-top:14px"><a href="/${g.slug}/privacy/">Privacy policy</a> · <a href="/${g.slug}/terms/">Terms</a> · <a href="/${g.slug}/support/">Support</a></p></div>
 <div class="card ar" dir="rtl" lang="ar"><h2 style="margin-top:0">${esc(g.nameAr || g.name)}</h2><p class="muted">${esc(g.genreAr || g.genre)}</p><p><a href="/${g.slug}/privacy/">سياسة الخصوصية</a> · <a href="/${g.slug}/terms/">الشروط</a> · <a href="/${g.slug}/support/">الدعم</a></p></div>` }));

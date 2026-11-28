@@ -5,10 +5,9 @@
  "country": "Saudi Arabia",
  "countryAr": "المملكة العربية السعودية",
  "email": "it@kinbss.org",
- "updated": "2026-11-07",
+ "updated": "2026-11-28",
  "adsTxt": [
-  "# Paste your real lines here (copy them from any game's website/app-ads.txt).",
-  "# One file covers every game. Example of the AdMob line:",
-  "# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0"
+  "# Kinzhal LTD Co. – one app-ads.txt for every app and game (AdMob reads it from the developer website).",
+  "google.com, pub-5681105275743934, DIRECT, f08c47fec0942fa0"
  ]
 }

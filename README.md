@@ -3,7 +3,9 @@
 Each game gets `/slug/`, `/slug/privacy/`, `/slug/terms/`, `/slug/support/` (English + Arabic).
 The root serves the studio home page and the one shared `app-ads.txt` that AdMob reads for all games.
 
-- `games.json` — the list of games (add a game here; edit it right on GitHub).
+- `games.json` — the list of games and apps (add one here; edit it right on GitHub). Apps have `"kind": "app"` and show under “Learning apps”.
+- `apps/<slug>/{privacy,terms,support}.html` — optional own legal text for one app or game (page body only, English + Arabic cards). Used instead of the shared game text. Hanzi Path and Cipher Path use this.
+- `icons/<slug>.png` — optional real icon.
 - `site.json` — company, contact email and the **app-ads.txt lines**.
 - `assets.mjs` — logo, icons and share image (built into the site; an optional `static/` folder can override them).
 - `build.mjs` — builds `public/` (not stored on GitHub). Netlify runs it on every push (`netlify.toml`).
