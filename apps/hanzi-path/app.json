@@ -1,0 +1,36 @@
+{
+ "tagline": "Learn Chinese from your first word to HSK 6, in Arabic or English.",
+ "taglineAr": "تعلّم الصينية من أول كلمة حتى HSK 6، بالعربية أو الإنجليزية.",
+ "features": [
+  "All 5,000 official HSK 1–6 words with studio voice, pinyin and tones",
+  "335 grammar points with examples you can hear",
+  "Handwriting studio: stroke order, tracing, writing from memory",
+  "40 workplace conversations and 2,470 professional terms",
+  "HSK mock exams scored on the HSK scale",
+  "Culture cards, recipes, idioms and traditional games"
+ ],
+ "featuresAr": [
+  "كل كلمات HSK الرسمية الـ5000 بنطق استوديو والبينيين والنغمات",
+  "335 نقطة قواعد مع أمثلة مسموعة",
+  "استوديو الكتابة: ترتيب الضربات والتتبّع والكتابة من الذاكرة",
+  "40 حوارًا في بيئة العمل و2470 مصطلحًا مهنيًا",
+  "اختبارات HSK تجريبية بدرجة على مقياس HSK",
+  "بطاقات ثقافية ووصفات وأمثال وألعاب تقليدية"
+ ],
+ "about": "All 5,000 official HSK words with natural voice, real sentences, clear grammar, handwriting and workplace conversations. Learn Chinese in Arabic or English.",
+ "aboutAr": "كل كلمات HSK الرسمية الـ5000 بنطق طبيعي وجمل حقيقية وقواعد واضحة وكتابة باليد وحوارات للعمل. تعلّم الصينية بالعربية.",
+ "shots": {
+  "en": [
+   "en-01.webp",
+   "en-02.webp",
+   "en-03.webp",
+   "en-04.webp"
+  ],
+  "ar": [
+   "ar-01.webp",
+   "ar-02.webp",
+   "ar-03.webp",
+   "ar-04.webp"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "tagline": "Coding and cybersecurity, step by step, toward your first tech job.",
+ "taglineAr": "البرمجة والأمن السيبراني خطوة بخطوة نحو أول وظيفة تقنية.",
+ "features": [
+  "Two tracks: software engineering and cybersecurity, 24 modules",
+  "168 short lessons and 624 boss questions",
+  "38 code labs with automatic tests",
+  "Phishing, log-hunting, secure-code and cipher labs, safe and local",
+  "Career paths to junior developer or SOC analyst, with interview practice",
+  "Tech Chinese: 2,400 terms and voiced workplace conversations"
+ ],
+ "featuresAr": [
+  "مساران: هندسة البرمجيات والأمن السيبراني، 24 وحدة",
+  "168 درسًا قصيرًا و624 سؤال معركة",
+  "38 مختبر كود باختبارات آلية",
+  "مختبرات التصيد والسجلات والكود الآمن والشيفرات، آمنة ومحلية",
+  "مسارات مهنية نحو مطوّر مبتدئ أو محلل أمن، مع تدريب على المقابلات",
+  "الصينية التقنية: 2400 مصطلح وحوارات عمل مسموعة"
+ ],
+ "about": "Become a junior developer or SOC analyst: 168 short lessons, real code and security labs, interview practice, plus bonus tech Chinese. A new challenge every day.",
+ "aboutAr": "استعد لوظيفة مطوّر أو محلل أمن: 168 درسًا قصيرًا، ومختبرات كود وأمن حقيقية، وتدريب على المقابلات، والصينية التقنية مكافأة. تحدٍّ جديد كل يوم.",
+ "shots": {
+  "en": [
+   "en-01.webp",
+   "en-02.webp",
+   "en-03.webp",
+   "en-04.webp"
+  ],
+  "ar": [
+   "ar-01.webp",
+   "ar-02.webp",
+   "ar-03.webp",
+   "ar-04.webp"
+  ]
+ }
+}

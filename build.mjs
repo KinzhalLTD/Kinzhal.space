@@ -1,6 +1,7 @@
 // Builds the static site for kinzhal.space from games.json and site.json.
 //   node build.mjs        → writes everything into public/
 // Add a game: add one entry to games.json (slug, name, nameAr, genre, genreAr, status, color, appStoreId), run the build.
+// Add an app: same, with "kind": "app", plus apps/<slug>/app.json (tagline, about, features, shots) and apps/<slug>/shots/*.webp → listed on /apps/.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ASSETS } from './assets.mjs';
@@ -34,6 +35,10 @@ p,li{color:var(--ink2)}.card{background:var(--panel);border:1px solid var(--line
 .pill.live{border-color:#3dffa955;color:var(--good)}
 .btn{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--pink);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:0 0 14px #ff2bd655;margin:4px 6px 4px 0}
 .ar{direction:rtl;text-align:right}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}.app .ico{width:72px;height:72px;border-radius:18px;margin:0}
+.feats{margin:10px 0 0;padding-inline-start:20px}.feats li{margin:3px 0}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;margin-top:12px}.shots img{height:360px;width:auto;border-radius:14px;border:1px solid var(--line);flex:none}
+@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}.shots img{height:300px}}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
 footer a{color:var(--cyan)}`;
 
@@ -54,7 +59,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <style>${CSS}</style>
 </head>
 <body><main>
-<header><a class="brand" href="/"><img src="/icon-512.png" alt="${esc(SITE.company)} logo" width="40" height="40">KINZHAL</a><nav><a href="/#games">Games</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav></header>
+<header><a class="brand" href="/"><img src="/icon-512.png" alt="${esc(SITE.company)} logo" width="40" height="40">KINZHAL</a><nav><a href="/apps/">Apps</a><a href="/#games">Games</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav></header>
 ${body}
 <footer><span>© ${new Date(SITE.updated).getFullYear()} ${esc(SITE.company)} · ${esc(SITE.country)}</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></footer>
 </main></body></html>
@@ -121,6 +126,17 @@ const support = (name, nameAr) => `
 const statusPill = g => g.appStoreId ? '<span class="pill live">On the App Store</span>' : g.steamAppId ? '<span class="pill live">On Steam</span>' : g.status === 'live' ? '<span class="pill" style="border-color:#ff2bd655;color:#ff9be9">Coming soon to iPhone</span>' : '<span class="pill">Coming soon</span>';
 const ico = g => `<img class="ico" src="${ICON[g.slug].href}" alt="${esc(g.name)} icon" width="46" height="46" loading="lazy" style="box-shadow:0 0 14px ${esc(g.color)}66">`;
 const isApp = g => g.kind === 'app';
+// Apps keep their page content in apps/<slug>/app.json (tagline, about, features, screenshots in apps/<slug>/shots/).
+const APPINFO = Object.fromEntries(GAMES.filter(isApp).map(g => { const f = `apps/${g.slug}/app.json`; return [g.slug, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}]; }));
+const legal = (g, ar) => ar ? `<a href="/${g.slug}/privacy/">سياسة الخصوصية</a> · <a href="/${g.slug}/terms/">الشروط</a> · <a href="/${g.slug}/support/">الدعم</a>` : `<a href="/${g.slug}/privacy/">Privacy policy</a> · <a href="/${g.slug}/terms/">Terms</a> · <a href="/${g.slug}/support/">Support</a>`;
+const shots = (g, lang) => { const a = APPINFO[g.slug] || {}; const l = (a.shots || {})[lang] || []; return l.length ? `<div class="shots">${l.map((f, i) => `<img src="/${g.slug}/shots/${f}" alt="${esc(g.name)} screenshot ${i + 1}" loading="lazy">`).join('')}</div>` : ''; };
+const appCard = (g, full) => { const a = APPINFO[g.slug] || {};
+  return `<div class="card"><div class="app">${ico(g).replace('width="46" height="46"', 'width="72" height="72"')}<div><h2 style="margin:0">${full ? '' : `<a href="/${g.slug}/" style="color:var(--ink);text-decoration:none">`}${esc(g.name)}${full ? '' : '</a>'}</h2><p class="muted" style="margin:2px 0">${esc(g.genre)}</p>${statusPill(g)}
+  ${a.tagline ? `<p style="color:var(--ink);margin:10px 0 0">${esc(a.tagline)}</p>` : ''}${full && a.about ? `<p>${esc(a.about)}</p>` : ''}
+  ${a.features ? `<ul class="feats">${a.features.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  <div style="margin-top:12px">${g.appStoreId ? `<a class="btn" href="https://apps.apple.com/app/id${esc(g.appStoreId)}">Download on the App Store</a>` : ''}${full ? '' : `<a class="btn" href="/${g.slug}/" style="border-color:var(--cyan);box-shadow:0 0 14px #27e2ff55">Learn more</a>`}</div>
+  <p style="margin:10px 0 0;font-size:14px">${legal(g)}</p></div></div>${shots(g, 'en')}</div>
+  <div class="card ar" dir="rtl" lang="ar"><h2 style="margin-top:0">${esc(g.nameAr || g.name)}</h2><p class="muted">${esc(g.genreAr || g.genre)}</p>${a.taglineAr ? `<p style="color:var(--ink)">${esc(a.taglineAr)}</p>` : ''}${full && a.aboutAr ? `<p>${esc(a.aboutAr)}</p>` : ''}${a.featuresAr ? `<ul class="feats">${a.featuresAr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${full ? shots(g, 'ar') : ''}<p style="font-size:14px">${legal(g, true)}</p></div>`; };
 const ordered = [...GAMES].filter(g => !isApp(g)).sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1));
 
 // Start clean, then copy the images and icons from static/.
@@ -165,13 +181,14 @@ for (const g of GAMES) {
   }
   const dest = `${g.slug}/icon.svg`; fs.mkdirSync(path.join(OUT, g.slug), { recursive: true }); fs.writeFileSync(path.join(OUT, dest), genIcon(g)); ICON[g.slug] = { href: '/' + dest, svg: true, src: 'drawn' };
 }
+for (const g of GAMES.filter(isApp)) { const d = `apps/${g.slug}/shots`; if (fs.existsSync(d)) { fs.mkdirSync(path.join(OUT, g.slug, 'shots'), { recursive: true }); for (const f of fs.readdirSync(d)) fs.copyFileSync(path.join(d, f), path.join(OUT, g.slug, 'shots', f)); } }
 console.log('Icons:', Object.entries(ICON).reduce((a, [, v]) => (a[v.src] = (a[v.src] || 0) + 1, a), {}));
 write('index.html', page({ title: `${SITE.company} · Games`, desc: `Mobile and PC games by ${SITE.company}, made in Saudi Arabia.`, rel: '', body: `
 <section style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin:16px 0 28px" class="hero">
-<div><h1>Games made in Saudi Arabia</h1><p>${esc(SITE.company)} builds arcade, puzzle and adventure games in Arabic and English for iPhone and PC.</p><a class="btn" href="#games">Our games</a><a class="btn" href="/support/" style="border-color:var(--cyan);box-shadow:0 0 14px #27e2ff55">Support</a></div>
+<div><h1>Games made in Saudi Arabia</h1><p>${esc(SITE.company)} builds arcade, puzzle and adventure games in Arabic and English for iPhone and PC.</p><a class="btn" href="#games">Our games</a><a class="btn" href="/apps/" style="border-color:#e0b04a;box-shadow:0 0 14px #e0b04a55">Our apps</a><a class="btn" href="/support/" style="border-color:var(--cyan);box-shadow:0 0 14px #27e2ff55">Support</a></div>
 <img src="/og-image.jpg" alt="${esc(SITE.company)} neon eagle logo" style="width:100%;border-radius:20px;border:1px solid var(--line)"></section>
 <style>@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)!important}}</style>
-${GAMES.some(isApp) ? `<h2 id="apps">Learning apps</h2><div class="grid">${GAMES.filter(isApp).map(g => `<a class="game" href="/${g.slug}/">${ico(g)}<b>${esc(g.name)}</b><div class="muted">${esc(g.genre)}</div>${statusPill(g)}</a>`).join('')}</div>` : ''}
+${GAMES.some(isApp) ? `<h2 id="apps">Apps <a href="/apps/" style="font-size:14px;font-weight:400;margin-inline-start:8px">See all apps</a></h2><div class="grid">${GAMES.filter(isApp).map(g => `<a class="game" href="/${g.slug}/">${ico(g)}<b>${esc(g.name)}</b><div class="muted">${esc((APPINFO[g.slug] || {}).tagline || g.genre)}</div>${statusPill(g)}</a>`).join('')}</div>` : ''}
 <h2 id="games">Games</h2><div class="grid">${ordered.map(g => `<a class="game" href="/${g.slug}/">${ico(g)}<b>${esc(g.name)}</b><div class="muted">${esc(g.genre)}</div>${statusPill(g)}</a>`).join('')}</div>
 <div class="card ar" dir="rtl" lang="ar" style="margin-top:24px"><h2 style="margin-top:0">ألعاب صُنعت في السعودية</h2><p>تطوّر ${esc(SITE.companyAr)} ألعاب أركيد وألغاز ومغامرات بالعربية والإنجليزية للآيفون والحاسب.</p></div>` }));
 
@@ -180,7 +197,12 @@ for (const [k, fn, t, d] of [['privacy', privacy, 'Privacy policy', 'How Kinzhal
   // An app or game with its own legal text keeps it in apps/<slug>/<page>.html (body only); the rest use the shared text above.
   for (const g of GAMES) { const own = `apps/${g.slug}/${k}.html`; write(`${g.slug}/${k}/index.html`, page({ title: `${t} · ${g.name}`, desc: `${t} for ${g.name}.`, rel: `${g.slug}/${k}/`, icon: ICON[g.slug], body: fs.existsSync(own) ? fs.readFileSync(own, 'utf8') : fn(g.name, g.nameAr) })); }
 }
+write('apps/index.html', page({ title: `Apps · ${SITE.company}`, desc: `Learning apps by ${SITE.company}: Chinese, coding and cybersecurity, in Arabic and English.`, rel: 'apps/', body: `
+<h1>Apps</h1><p>Learning apps by ${esc(SITE.company)}, in Arabic and English for iPhone and iPad. No AI chat: every lesson is written and checked by people.</p>
+<p class="ar" dir="rtl" lang="ar">تطبيقات تعليمية من ${esc(SITE.companyAr)} بالعربية والإنجليزية للآيفون والآيباد.</p>
+${GAMES.filter(isApp).map(g => appCard(g, false)).join('')}` }));
 for (const g of GAMES) {
+  if (isApp(g)) { write(`${g.slug}/index.html`, page({ title: `${g.name} · ${SITE.company}`, desc: `${g.name} — ${(APPINFO[g.slug] || {}).tagline || g.genre} An app by ${SITE.company}.`, rel: `${g.slug}/`, icon: ICON[g.slug], body: `<p style="margin:0 0 10px"><a href="/apps/">← All apps</a></p>` + appCard(g, true) })); continue; }
   const store = g.appStoreId ? `<a class="btn" href="https://apps.apple.com/app/id${esc(g.appStoreId)}">Download on the App Store</a>` : '';
   const steam = g.steamAppId ? `<a class="btn" href="https://store.steampowered.com/app/${esc(g.steamAppId)}/" style="border-color:#66c0f4;box-shadow:0 0 14px #66c0f455">Wishlist on Steam</a>` : '';
   write(`${g.slug}/index.html`, page({ title: `${g.name} · ${SITE.company}`, desc: `${g.name} — ${g.genre}. ${isApp(g) ? 'An app' : 'A game'} by ${SITE.company}.`, rel: `${g.slug}/`, icon: ICON[g.slug], body: `
@@ -191,7 +213,7 @@ for (const g of GAMES) {
 write('404.html', page({ title: 'Page not found', desc: 'Page not found', rel: '', noindex: true, body: '<div class="card"><h1>Page not found</h1><p><a href="/">Back to all games</a></p></div>' }));
 write('app-ads.txt', SITE.adsTxt.join('\n') + '\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${D}/sitemap.xml\n`);
-const urls = ['', 'privacy/', 'terms/', 'support/', ...GAMES.flatMap(g => [`${g.slug}/`, `${g.slug}/privacy/`, `${g.slug}/terms/`, `${g.slug}/support/`])];
+const urls = ['', 'apps/', 'privacy/', 'terms/', 'support/', ...GAMES.flatMap(g => [`${g.slug}/`, `${g.slug}/privacy/`, `${g.slug}/terms/`, `${g.slug}/support/`])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${D}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 // One list of every game's store URLs, to paste into App Store Connect and each game project.
 write('urls.txt', GAMES.map(g => `${g.name}\n  Marketing URL:      ${D}/${g.slug}/\n  Support URL:        ${D}/${g.slug}/support/\n  Privacy Policy URL: ${D}/${g.slug}/privacy/\n  Terms (EULA) URL:   ${D}/${g.slug}/terms/`).join('\n\n') + '\n');
