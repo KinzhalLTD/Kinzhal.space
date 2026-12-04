@@ -1,0 +1,9 @@
+{
+ "tagline": "Explore the human body in 3D, with a medical library in English and Arabic.",
+ "taglineAr": "استكشف جسم الإنسان بالأبعاد الثلاثية مع مكتبة طبية بالعربية والإنجليزية.",
+ "about": "A 3D human anatomy atlas covering all 9 body systems. Rotate, zoom, hide and isolate structures, then read about each part at the level you need, for the general public or for medical students.",
+ "aboutAr": "أطلس تشريح بشري ثلاثي الأبعاد يغطي أجهزة الجسم التسعة. دوّر وكبّر وأخفِ الأجزاء واعزلها، ثم اقرأ عن كل جزء بالمستوى الذي يناسبك: لعامة الناس أو لطلاب الطب.",
+ "features": ["All 9 body systems in interactive 3D", "Medical library in two levels: general public and medical students", "Physiology, pathology, diseases, pharmacology and terminology per body part", "Exam questions for every body part", "Full English and Arabic", "No ads: free with a Premium subscription"],
+ "featuresAr": ["أجهزة الجسم التسعة بالأبعاد الثلاثية التفاعلية", "مكتبة طبية بمستويين: لعامة الناس ولطلاب الطب", "وظائف الأعضاء والأمراض والأدوية والمصطلحات لكل جزء", "أسئلة اختبار لكل جزء من الجسم", "عربية وإنجليزية كاملتان", "بلا إعلانات: مجاني مع اشتراك Premium"],
+ "shots": {}
+}

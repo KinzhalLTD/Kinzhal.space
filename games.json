@@ -22,6 +22,18 @@
   "appStoreId": ""
  },
  {
+  "slug": "tashreeh-3d",
+  "kind": "app",
+  "name": "Tashreeh 3D",
+  "nameAr": "تشريح ثلاثي الأبعاد",
+  "genre": "Medical · 3D anatomy atlas",
+  "genreAr": "طب · أطلس تشريح ثلاثي الأبعاد",
+  "status": "dev",
+  "color": "#2bb3a3",
+  "appStoreId": "",
+  "steamAppId": ""
+ },
+ {
   "slug": "brick-blast",
   "name": "Brick Blast",
   "nameAr": "انفجار الطوب",
