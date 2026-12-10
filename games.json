@@ -34,6 +34,18 @@
   "steamAppId": ""
  },
  {
+  "slug": "german-path",
+  "kind": "app",
+  "name": "German Path",
+  "nameAr": "مسار الألمانية",
+  "genre": "Education · German ⇄ Arabic course",
+  "genreAr": "تعليم · دورة الألمانية ⇄ العربية",
+  "status": "dev",
+  "color": "#f0b429",
+  "appStoreId": "",
+  "steamAppId": ""
+ },
+ {
   "slug": "brick-blast",
   "name": "Brick Blast",
   "nameAr": "انفجار الطوب",
