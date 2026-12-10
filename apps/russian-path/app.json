@@ -1,0 +1,40 @@
+{
+ "tagline": "Learn Russian from A1 to C1 in Arabic, or Arabic from A1 to C1 in Russian.",
+ "taglineAr": "تعلّم الروسية من A1 إلى C1 بشرح عربي واضح.",
+ "about": "Two courses in one app. Arabic speakers learn Russian with the Cyrillic alphabet, 5,000 words (every word with its stress mark, gender and plural), 82 grammar points explained in Arabic and 44 conversations set in Moscow, Kazan and Saint Petersburg. Russian speakers learn Arabic with 5,000 fully vowelled words with Cyrillic transliteration, 79 grammar points explained in Russian, the alphabet with every letter form and 44 conversations.",
+ "aboutAr": "دورتان في تطبيق واحد. يتعلّم الناطقون بالعربية الروسية عبر الأبجدية الكيريلية و5000 كلمة (كل كلمة بعلامة النبر والجنس والجمع) و82 درسًا في القواعد بشرح عربي و44 محادثة في موسكو وقازان وبطرسبورغ. ويتعلّم الناطقون بالروسية العربية عبر 5000 كلمة مشكولة مع النطق بالحروف الكيريلية و79 درسًا في القواعد بشرح روسي والأبجدية بكل أشكال الحروف و44 محادثة.",
+ "features": [
+  "5,000 words per course, levels A1 to C1",
+  "The Cyrillic alphabet, and every Russian word with stress, gender and plural",
+  "82 + 79 grammar points with tables, examples and a short quiz",
+  "44 conversations per course from daily life and work",
+  "History, culture, legends and icons: 91 discovery cards with a culture quiz",
+  "Games: memory, speed, letters, plus traditional Russian draughts and Manqala",
+  "Spaced review, listening, sentence building and spelling",
+  "No ads, no account: free start, Pro unlocks A2 to C1"
+ ],
+ "featuresAr": [
+  "5000 كلمة في كل دورة من A1 إلى C1",
+  "الأبجدية الكيريلية، وكل كلمة روسية بالنبر والجنس والجمع",
+  "82 درسًا في القواعد مع جداول وأمثلة واختبار قصير",
+  "44 محادثة من الحياة اليومية والعمل",
+  "التاريخ والثقافة والأساطير والرموز: 91 بطاقة مع اختبار ثقافي",
+  "ألعاب: الذاكرة والسرعة والحروف، والداما الروسية والمنقلة التقليديتان",
+  "مراجعة متباعدة واستماع وترتيب جمل وإملاء",
+  "بلا إعلانات وبلا حساب: بداية مجانية، وPro يفتح A2 إلى C1"
+ ],
+ "shots": {
+  "en": [
+   "en-01.webp",
+   "en-02.webp",
+   "en-04.webp",
+   "en-05.webp"
+  ],
+  "ar": [
+   "ar-01.webp",
+   "ar-02.webp",
+   "ar-04.webp",
+   "ar-05.webp"
+  ]
+ }
+}

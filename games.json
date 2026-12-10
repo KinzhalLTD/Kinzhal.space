@@ -296,5 +296,17 @@
   "color": "#c9a24a",
   "appStoreId": "",
   "steamAppId": ""
+ },
+ {
+  "slug": "russian-path",
+  "kind": "app",
+  "name": "Russian Path",
+  "nameAr": "مسار الروسية",
+  "genre": "Education · Russian ⇄ Arabic course",
+  "genreAr": "تعليم · دورة الروسية ⇄ العربية",
+  "status": "dev",
+  "color": "#4f8cff",
+  "appStoreId": "",
+  "steamAppId": ""
  }
 ]
