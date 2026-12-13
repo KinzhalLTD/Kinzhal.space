@@ -344,5 +344,17 @@
   "color": "#b3261e",
   "appStoreId": "",
   "steamAppId": ""
+ },
+ {
+  "slug": "hindi-path",
+  "kind": "app",
+  "name": "Hindi Path",
+  "nameAr": "مسار الهندية",
+  "genre": "Education · Hindi ⇄ Arabic course",
+  "genreAr": "تعليم · دورة الهندية ⇄ العربية",
+  "status": "dev",
+  "color": "#e76f00",
+  "appStoreId": "",
+  "steamAppId": ""
  }
 ]

@@ -1,0 +1,42 @@
+{
+ "tagline": "Learn Hindi from A1 to C1 in Arabic, or Arabic from A1 to C1 in Hindi.",
+ "taglineAr": "تعلّم الهندية من A1 إلى C1 بشرح عربي واضح.",
+ "about": "Two courses in one app. Arabic speakers learn Hindi with the Devanagari alphabet, 5,000 words (every word with Latin pronunciation, gender and plural), 82 grammar points explained in Arabic and 65 conversations set in Delhi, Mumbai and Jaipur. Hindi speakers learn Arabic with 5,000 fully vowelled words, the Arabic alphabet in all its forms, 79 grammar points explained in Hindi and 65 conversations.",
+ "aboutAr": "دورتان في تطبيق واحد. يتعلّم الناطقون بالعربية الهندية عبر أبجدية ديفناغري و5000 كلمة (كل كلمة بالنطق اللاتيني والجنس والجمع) و82 درسًا في القواعد بشرح عربي و65 محادثة في دلهي ومومباي وجايبور. ويتعلّم الناطقون بالهندية العربية عبر 5000 كلمة مشكولة والأبجدية العربية بكل أشكالها و79 درسًا في القواعد بشرح هندي و65 محادثة.",
+ "features": [
+  "5,000 words per course, levels A1 to C1",
+  "The Devanagari alphabet, and every Hindi word with Latin pronunciation, gender and plural",
+  "82 + 79 grammar points with tables, examples and a short quiz",
+  "65 conversations per course from daily life and work",
+  "21 professional fields with over 2,000 work terms",
+  "History, culture, legends, music, science and cuisine: 83 discovery cards with a culture quiz",
+  "Games: memory, speed, letters, plus traditional Snakes and Ladders and Manqala",
+  "Mock exams for every level, a writing studio and certificates",
+  "No ads, no account: free start, Pro unlocks A2 to C1"
+ ],
+ "featuresAr": [
+  "5000 كلمة في كل دورة من A1 إلى C1",
+  "أبجدية ديفناغري، وكل كلمة هندية بالنطق اللاتيني والجنس والجمع",
+  "82 درسًا في القواعد مع جداول وأمثلة واختبار قصير",
+  "65 محادثة من الحياة اليومية والعمل",
+  "21 مجالًا مهنيًا بأكثر من 2000 مصطلح للعمل",
+  "التاريخ والثقافة والأساطير والموسيقى والعلوم والمطبخ: 83 بطاقة مع اختبار ثقافي",
+  "ألعاب: الذاكرة والسرعة والحروف، والسلّم والثعبان والمنقلة التقليديتان",
+  "امتحانات تجريبية لكل مستوى، واستوديو كتابة، وشهادات",
+  "بلا إعلانات وبلا حساب: بداية مجانية، وPro يفتح A2 إلى C1"
+ ],
+ "shots": {
+  "en": [
+   "en-01.webp",
+   "en-02.webp",
+   "en-04.webp",
+   "en-06.webp"
+  ],
+  "ar": [
+   "ar-01.webp",
+   "ar-02.webp",
+   "ar-04.webp",
+   "ar-06.webp"
+  ]
+ }
+}
