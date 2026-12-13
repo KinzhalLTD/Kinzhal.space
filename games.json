@@ -308,5 +308,41 @@
   "color": "#4f8cff",
   "appStoreId": "",
   "steamAppId": ""
+ },
+ {
+  "slug": "urdu-path",
+  "kind": "app",
+  "name": "Urdu Path",
+  "nameAr": "مسار الأردية",
+  "genre": "Education · Urdu ⇄ Arabic course",
+  "genreAr": "تعليم · دورة الأردية ⇄ العربية",
+  "status": "dev",
+  "color": "#1f8a5b",
+  "appStoreId": "",
+  "steamAppId": ""
+ },
+ {
+  "slug": "italian-path",
+  "kind": "app",
+  "name": "Italian Path",
+  "nameAr": "مسار الإيطالية",
+  "genre": "Education · Italian ⇄ Arabic course",
+  "genreAr": "تعليم · دورة الإيطالية ⇄ العربية",
+  "status": "dev",
+  "color": "#c8553d",
+  "appStoreId": "",
+  "steamAppId": ""
+ },
+ {
+  "slug": "pashto-path",
+  "kind": "app",
+  "name": "Pashto Path",
+  "nameAr": "مسار البشتو",
+  "genre": "Education · Pashto ⇄ Arabic course",
+  "genreAr": "تعليم · دورة البشتو ⇄ العربية",
+  "status": "dev",
+  "color": "#b3261e",
+  "appStoreId": "",
+  "steamAppId": ""
  }
 ]
